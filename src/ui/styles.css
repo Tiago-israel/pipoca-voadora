@@ -1,0 +1,355 @@
+/* Pipoca Voadora — telas e HUD. Paleta do plano (seção 5). */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #3b2e7e;
+  color: #2a1f4f;
+  font-family: 'Nunito', system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#app canvas {
+  position: absolute;
+  inset: 0;
+}
+
+#ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Menu ---------- */
+
+.menu {
+  justify-content: flex-start;
+  padding: calc(10px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));
+  pointer-events: auto;
+}
+
+.menu-space {
+  flex: 2.6;
+}
+
+.menu-space-bottom {
+  flex: 0.7;
+}
+
+.title {
+  margin: 0;
+  font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(44px, 11vmin, 92px);
+  line-height: 1.05;
+  text-align: center;
+  color: #fff6e5;
+  text-shadow:
+    0 4px 0 #2a1f4f,
+    3px 3px 0 #2a1f4f,
+    -3px 3px 0 #2a1f4f,
+    3px -3px 0 #2a1f4f,
+    -3px -3px 0 #2a1f4f,
+    0 3px 0 #2a1f4f,
+    3px 0 0 #2a1f4f,
+    -3px 0 0 #2a1f4f,
+    0 -3px 0 #2a1f4f,
+    0 10px 24px rgba(42, 31, 79, 0.5);
+}
+
+.best-line {
+  margin: 6px 0 0;
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff6e5;
+  text-shadow:
+    2px 2px 0 #2a1f4f,
+    -2px 2px 0 #2a1f4f,
+    2px -2px 0 #2a1f4f,
+    -2px -2px 0 #2a1f4f;
+}
+
+/* ---------- Preparar ---------- */
+
+.ready {
+  justify-content: flex-end;
+  padding-bottom: calc(14vh + env(safe-area-inset-bottom));
+}
+
+.hint {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(20px, 4.5vmin, 30px);
+  color: #fff6e5;
+  text-shadow:
+    2px 2px 0 #2a1f4f,
+    -2px 2px 0 #2a1f4f,
+    2px -2px 0 #2a1f4f,
+    -2px -2px 0 #2a1f4f,
+    0 6px 16px rgba(42, 31, 79, 0.45);
+  animation: hint-bob 1.6s ease-in-out infinite;
+}
+
+.hint-sub {
+  margin: 8px 0 0;
+  font-weight: 700;
+  font-size: clamp(13px, 2.6vmin, 16px);
+  color: #ffe9d2;
+  text-shadow:
+    1px 1px 0 #2a1f4f,
+    -1px 1px 0 #2a1f4f,
+    1px -1px 0 #2a1f4f,
+    -1px -1px 0 #2a1f4f;
+}
+
+@keyframes hint-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* ---------- HUD ---------- */
+
+.hud {
+  pointer-events: none;
+}
+
+.score {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(54px, 13vmin, 104px);
+  line-height: 1;
+  color: #fff6e5;
+  text-shadow:
+    0 4px 0 #2a1f4f,
+    3px 3px 0 #2a1f4f,
+    -3px 3px 0 #2a1f4f,
+    3px -3px 0 #2a1f4f,
+    -3px -3px 0 #2a1f4f,
+    0 3px 0 #2a1f4f,
+    3px 0 0 #2a1f4f,
+    -3px 0 0 #2a1f4f,
+    0 -3px 0 #2a1f4f,
+    0 8px 20px rgba(42, 31, 79, 0.45);
+}
+
+.hud-pause {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  right: calc(14px + env(safe-area-inset-right));
+  pointer-events: auto;
+}
+
+/* ---------- Overlays (pausa e fim de jogo) ---------- */
+
+.overlay {
+  justify-content: center;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  background: rgba(42, 31, 79, 0.42);
+  pointer-events: auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(420px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 26px 24px;
+  background: #fff6e5;
+  border-radius: 24px;
+  box-shadow:
+    0 8px 0 rgba(42, 31, 79, 0.35),
+    0 18px 40px rgba(42, 31, 79, 0.4);
+}
+
+.panel-title {
+  margin: 0;
+  font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(30px, 6vmin, 42px);
+  color: #2a1f4f;
+}
+
+.record-badge {
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: #ffd24a;
+  color: #2a1f4f;
+  font-weight: 800;
+  font-size: 16px;
+  box-shadow: 0 3px 0 rgba(42, 31, 79, 0.25);
+}
+
+.final-score {
+  font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(56px, 12vmin, 88px);
+  line-height: 1;
+  color: #ff6b4a;
+}
+
+.panel .best-line {
+  color: #2a1f4f;
+  text-shadow: none;
+  margin: 0;
+}
+
+.medal-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.medal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: #2a1f4f;
+  box-shadow:
+    inset 0 -5px 10px rgba(42, 31, 79, 0.22),
+    0 4px 10px rgba(42, 31, 79, 0.3);
+}
+
+.medal.none {
+  background: transparent;
+  border: 3px dashed rgba(42, 31, 79, 0.4);
+  box-shadow: none;
+  color: rgba(42, 31, 79, 0.55);
+  font-size: 24px;
+}
+
+.medal-label {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: rgba(42, 31, 79, 0.75);
+  text-align: center;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---------- Botões ---------- */
+
+.btn {
+  min-height: 48px;
+  border: none;
+  border-radius: 16px;
+  padding: 12px 30px;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: #2a1f4f;
+  background: #fff6e5;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(42, 31, 79, 0.35);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(42, 31, 79, 0.35);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #ffe3a3;
+  outline-offset: 3px;
+}
+
+.btn.primary {
+  background: #ff6b4a;
+  color: #fff6e5;
+  font-size: 21px;
+  padding: 13px 42px;
+}
+
+.btn.icon {
+  width: 52px;
+  min-width: 52px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu .btn.icon {
+  margin-top: 14px;
+}
+
+.panel .btn.icon {
+  margin-top: 2px;
+}
+
+/* ---------- Acessibilidade ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+  }
+  .btn {
+    transition: none;
+  }
+}
